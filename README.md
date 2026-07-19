@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BriefForge
 
-## Getting Started
+SEO content brief generator. Enter a keyword, get a comprehensive brief in 30 seconds.
 
-First, run the development server:
+Built with Next.js 16, Neon, and Gemini AI (free tier).
+
+**Zero capital cost.** Only need a Gemini API key (free, no credit card).
+
+## Setup
+
+### 1. Neon DB
+
+1. Create account at [neon.tech](https://neon.tech) (free tier, no project limit)
+2. Go to Project Dashboard → Connection Details → copy connection string
+3. Paste into `.env.local` as `DATABASE_URL`
+4. Run `neon-schema.sql` in Neon SQL Editor
+
+### 2. NextAuth (Google OAuth)
+
+1. Create OAuth credentials at [console.cloud.google.com](https://console.cloud.google.com)
+2. Set redirect URI: `http://localhost:3000/api/auth/callback/google`
+3. Copy Client ID → `.env.local` as `AUTH_GOOGLE_ID`
+4. Copy Client Secret → `.env.local` as `AUTH_GOOGLE_SECRET`
+
+### 3. Gemini API (free)
+
+1. Get API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) — no credit card
+2. Paste into `.env.local` as `GEMINI_API_KEY`
+
+### 4. Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5. Stripe (skip for MVP)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Add payments later when you have customers. Only needed then.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
 
-## Learn More
+```bash
+# Push to GitHub → Connect repo to Vercel
+# Set all env vars in Vercel dashboard
+vercel --prod
+```
 
-To learn more about Next.js, take a look at the following resources:
+## What ships
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Landing page with hero, features, pricing, CTA
+- Google OAuth via NextAuth
+- Dashboard with brief generation form
+- Gemini AI briefs (outline, entities, word count, gap analysis)
+- Brief history with click-to-view
+- Stripe subscription ready (wire up when you launch)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/
+│   ├── page.tsx              # Landing page
+│   ├── layout.tsx            # Root layout
+│   ├── providers.tsx         # Session provider
+│   ├── dashboard/
+│   │   ├── layout.tsx        # Dashboard header
+│   │   └── page.tsx          # Form + history + viewer
+│   └── api/
+│       ├── auth/[...nextauth]/  # NextAuth route handler
+│       ├── briefs/              # Brief CRUD
+│       ├── generate-brief/      # Gemini brief generation
+│       └── stripe/              # Checkout + webhook
+├── components/
+│   ├── landing/              # Landing page sections
+│   ├── dashboard/            # Form, viewer, history
+│   └── ui/                   # Button, Card
+├── lib/
+│   ├── ai.ts                 # Gemini API wrapper
+│   ├── auth.ts               # NextAuth config
+│   ├── db.ts                 # Neon queries
+│   ├── stripe.ts             # Stripe init
+│   └── utils.ts
+├── types/                    # TypeScript types
+└── middleware.ts             # Auth middleware
+```
