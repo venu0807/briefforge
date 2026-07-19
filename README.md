@@ -1,86 +1,50 @@
 # BriefForge
 
-SEO content brief generator. Enter a keyword, get a comprehensive brief in 30 seconds.
+**Free unlimited SEO content briefs in 30 seconds. No credit card required.**
 
-Built with Next.js 16, Neon, and Gemini AI (free tier).
+Generate comprehensive SEO content briefs — outline, entities, word count, competitor analysis, internal links — powered by AI.
 
-**Zero capital cost.** Only need a Gemini API key (free, no credit card).
+## Features
 
-## Setup
+- 🚀 **Unlimited briefs** — Free forever, no limits
+- 🤖 **AI-powered** — Gemini 3 Flash analyzes SERP results
+- 📊 **Complete briefs** — Outline, entities, gaps, word counts, internal links
+- 📋 **Export & copy** — Markdown download, one-click copy
+- 🔍 **Search history** — Filter and revisit past briefs
+- 🔐 **Google OAuth** — Secure authentication
 
-### 1. Neon DB
+## Tech Stack
 
-1. Create account at [neon.tech](https://neon.tech) (free tier, no project limit)
-2. Go to Project Dashboard → Connection Details → copy connection string
-3. Paste into `.env.local` as `DATABASE_URL`
-4. Run `neon-schema.sql` in Neon SQL Editor
+- Next.js 16 (App Router, Turbopack)
+- NextAuth v4 (Google OAuth)
+- Neon Postgres (serverless)
+- Google Gemini API
+- Vercel deployment
 
-### 2. NextAuth (Google OAuth)
+## Deploy
 
-1. Create OAuth credentials at [console.cloud.google.com](https://console.cloud.google.com)
-2. Set redirect URI: `http://localhost:3000/api/auth/callback/google`
-3. Copy Client ID → `.env.local` as `AUTH_GOOGLE_ID`
-4. Copy Client Secret → `.env.local` as `AUTH_GOOGLE_SECRET`
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/venu0807/briefforge)
 
-### 3. Gemini API (free)
+## Environment Variables
 
-1. Get API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) — no credit card
-2. Paste into `.env.local` as `GEMINI_API_KEY`
+| Variable | Description |
+|----------|-------------|
+| `DATABASE_URL` | Neon Postgres connection string |
+| `AUTH_SECRET` | NextAuth secret (generate with `openssl rand -base64 32`) |
+| `AUTH_GOOGLE_ID` | Google OAuth Client ID |
+| `AUTH_GOOGLE_SECRET` | Google OAuth Client Secret |
+| `GEMINI_API_KEY` | Google AI Studio API key |
+| `NEXTAUTH_URL` | Production URL (e.g. `https://yourapp.vercel.app`) |
 
-### 4. Run
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-### 5. Stripe (skip for MVP)
+Open http://localhost:3002
 
-Add payments later when you have customers. Only needed then.
+## Live Demo
 
-## Deploy
-
-```bash
-# Push to GitHub → Connect repo to Vercel
-# Set all env vars in Vercel dashboard
-vercel --prod
-```
-
-## What ships
-
-- Landing page with hero, features, pricing, CTA
-- Google OAuth via NextAuth
-- Dashboard with brief generation form
-- Gemini AI briefs (outline, entities, word count, gap analysis)
-- Brief history with click-to-view
-- Stripe subscription ready (wire up when you launch)
-
-## Project structure
-
-```
-src/
-├── app/
-│   ├── page.tsx              # Landing page
-│   ├── layout.tsx            # Root layout
-│   ├── providers.tsx         # Session provider
-│   ├── dashboard/
-│   │   ├── layout.tsx        # Dashboard header
-│   │   └── page.tsx          # Form + history + viewer
-│   └── api/
-│       ├── auth/[...nextauth]/  # NextAuth route handler
-│       ├── briefs/              # Brief CRUD
-│       ├── generate-brief/      # Gemini brief generation
-│       └── stripe/              # Checkout + webhook
-├── components/
-│   ├── landing/              # Landing page sections
-│   ├── dashboard/            # Form, viewer, history
-│   └── ui/                   # Button, Card
-├── lib/
-│   ├── ai.ts                 # Gemini API wrapper
-│   ├── auth.ts               # NextAuth config
-│   ├── db.ts                 # Neon queries
-│   ├── stripe.ts             # Stripe init
-│   └── utils.ts
-├── types/                    # TypeScript types
-└── middleware.ts             # Auth middleware
-```
+https://briefforge-mu.vercel.app
