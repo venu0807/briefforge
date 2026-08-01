@@ -1,0 +1,1 @@
+// Sentry not configured — add via @sentry/nextjs setup when needed
